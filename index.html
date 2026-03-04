@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña especial</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdf2f2 0%, #ffc1e3 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .foto-perfil {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 6px solid #ff4d6d;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { 
+            color: #d63384; 
+            margin: 10px 0;
+            font-size: 26px;
+        }
+
+        .texto-principal { 
+            line-height: 1.6; 
+            font-size: 16px; 
+            margin-bottom: 20px;
+        }
+
+        /* Estilo del Contador */
+        #contador-titulo {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #reloj {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            border: 2px solid #ffccd5;
+        }
+
+        .boton-amor {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 10px;
+            box-shadow: 0 6px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .boton-amor:hover {
+            transform: scale(1.1) rotate(-2deg);
+            background-color: #c9184a;
+        }
+
+        /* Carta Oculta */
+        #mensaje-oculto {
+            display: none;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            text-align: left;
+            animation: deslizar 1s ease-out forwards;
+        }
+
+        .carta {
+            font-style: italic;
+            color: #590d22;
+            line-height: 1.8;
+            font-size: 16px;
+            background: #fffafa;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #ff4d6d;
+        }
+
+        @keyframes deslizar {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lluvia de corazones (ESTILOS) */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: moveHeart linear forwards;
+            z-index: 1; /* Por debajo de la carta */
+        }
+
+        @keyframes moveHeart {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="NOSOTROS.jpg.jpeg" class="foto-perfil" alt="Nosotros">
+        
+        <h1>Hola, Mi Pequitas ❤️</h1>
+        <p class="texto-principal">Hice este pequeño rincón en internet solo para ti, para que nunca olvides lo mucho que te quiero y lo importante que eres en mi vida.</p>
+        
+        <div id="contador-titulo">Nuestra historia lleva:</div>
+        <div id="reloj">Cargando tiempo...</div>
+        
+        <br>
+        <button class="boton-amor" id="btnPrincipal" onclick="mostrarMensaje()">Abrir mi corazón</button>
+
+        <div id="mensaje-oculto">
+            <div class="carta">
+                Mi amor, quería decirte que eres lo mejor que me ha pasado. Gracias por cada sonrisa, por tu paciencia y por esos momentos a tu lado que hacen que todo valga la pena. <br><br>
+                Te extraño en cada instante y cuento los segundos para volver a verte. Eres mi lugar seguro y mi mayor motivación. <br><br>
+                <strong>Nunca olvides lo valiosa que eres para mí.</strong> ❤️"
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN DE LA FECHA (Año, Mes-1, Día, Hora, Minuto)
+        const fechaInicio = new Date("2026-01-24 00:00:00"); 
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+
+            if (diferencia < 0) {
+                document.getElementById('reloj').innerHTML = "¡Esperando nuestro momento!";
+                return;
+            }
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            document.getElementById('reloj').innerHTML = 
+                dias + "d " + horas + "h " + minutos + "m " + segundos + "s";
+        }
+
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        function mostrarMensaje() {
+            // Mostrar la carta
+            document.getElementById('mensaje-oculto').style.display = 'block';
+            // Ocultar el botón para que se vea la carta completa
+            document.getElementById('btnPrincipal').style.display = 'none';
+            
+            alert("❤️ Te amo infinitamente ❤️");
+
+            // INICIAR LLUVIA DE CORAZONES
+            startHeartRain();
+        }
+
+        // LÓGICA DE LA LLUVIA DE CORAZONES (JavaScript)
+        function startHeartRain() {
+            const body = document.querySelector('body');
+            const heartCount = 50; // Cantidad de corazones
+
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️'; // Puedes usar '❤️', '💖', '💕'
+                    
+                    // Posición horizontal aleatoria
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    
+                    // Duración de la animación aleatoria (entre 2 y 5 segundos)
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    
+                    // Tamaño aleatorio (entre 10 y 30px)
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+                    body.appendChild(heart);
+
+                    // Eliminar el corazón del DOM después de que termine la animación
+                    setTimeout(() => {
+                        heart.remove();
+                    }, (Math.random() * 3 + 2) * 1000);
+
+                }, i * 100); // Generar los corazones con un pequeño retraso entre ellos
+            }
+        }
+    </script>
+
+</body>
+</html>
